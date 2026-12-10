@@ -523,7 +523,7 @@ export async function verifyBatch(code: string, opts: { checkChain?: boolean } =
     key: "integrity",
     label: "Record integrity",
     ok: tamperedCount === 0,
-    detail: tamperedCount === 0 ? `All ${events.length} steps match their fingerprints and link in an unbroken chain.` : `${tamperedCount} step(s) were altered after they were recorded.`,
+    detail: tamperedCount === 0 ? `${events.length} of ${events.length} steps match their fingerprints and link in an unbroken chain.` : `${tamperedCount} step(s) were altered after they were recorded.`,
   });
 
   const onChain = events.filter((e) => e.proof === "verified").length;
