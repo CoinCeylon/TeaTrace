@@ -3,10 +3,18 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -H 0.0.0.0",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "start": "next start -H 0.0.0.0",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "seed": "tsx scripts/seed.ts",
+    "seed:demo": "tsx scripts/seed.ts --simulate",
+    "anchor": "tsx scripts/anchor.ts",
+    "wallet:new": "tsx scripts/wallet-new.ts",
+    "wallet:split": "tsx scripts/wallet-split.ts",
+    "demo:tamper": "tsx scripts/tamper.ts",
+    "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "@meshsdk/core": "^2.0.1",
@@ -30,5 +38,8 @@
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.9"
   }
 }

@@ -279,7 +279,7 @@ export function canRecord(actor: Actor, batch: Batch, type: EventType): string |
   return null;
 }
 
-export async function addEvent(actor: Actor, batchId: string, input: Omit<EventInput, "privateData"> & { raw: Record<string, unknown> }): Promise<EventRow> {
+export async function addEvent(actor: Actor, batchId: string, input: Omit<EventInput, "privateData" | "data"> & { raw: Record<string, unknown> }): Promise<EventRow> {
   const batch = getBatch(batchId);
   if (!batch) throw new DomainError("Batch not found");
   const denied = canRecord(actor, batch, input.type);
