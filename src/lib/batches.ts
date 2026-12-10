@@ -386,7 +386,7 @@ export type VerifiedEvent = {
   type: EventType;
   title: string;
   actor: { org: string; name: string; role: Role; location: string | null };
-  toActor: { org: string; role: Role } | null;
+  toActor: { org: string; role: Role; location: string | null } | null;
   location: string | null;
   notes: string | null;
   data: Record<string, unknown>;
@@ -462,7 +462,7 @@ export async function verifyBatch(code: string, opts: { checkChain?: boolean } =
       type: r.type,
       title: EVENTS[r.type]?.publicTitle ?? r.type,
       actor: { org: actor.org, name: actor.name, role: actor.role, location: actor.location },
-      toActor: to ? { org: to.org, role: to.role } : null,
+      toActor: to ? { org: to.org, role: to.role, location: to.location } : null,
       location: r.location,
       notes: r.notes,
       data,
