@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Native / WASM heavy packages must stay on the Node.js side and not be bundled.
+  serverExternalPackages: ["better-sqlite3", "@meshsdk/core"],
+  poweredByHeader: false,
 };
 
 export default nextConfig;
