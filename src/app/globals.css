@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-tea-50: #f1f7f3;
+  --color-tea-100: #dcebe1;
+  --color-tea-200: #bad7c5;
+  --color-tea-300: #8fbca2;
+  --color-tea-400: #5f9b7a;
+  --color-tea-500: #3f7f5e;
+  --color-tea-600: #2e654a;
+  --color-tea-700: #25513c;
+  --color-tea-800: #1d4031;
+  --color-tea-900: #143226;
+  --color-tea-950: #0a1f17;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-gold-100: #f8efd4;
+  --color-gold-200: #f0dca3;
+  --color-gold-300: #e5c56c;
+  --color-gold-400: #d9ad45;
+  --color-gold-500: #c4922b;
+  --color-gold-600: #a37221;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-cream: #faf7f0;
+  --color-ink: #17211c;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-draw: draw 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: var(--dash, 400); }
+    to { stroke-dashoffset: var(--dash-to, 0); }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgb(63 127 94 / 0.45); }
+    70% { box-shadow: 0 0 0 14px rgb(63 127 94 / 0); }
+    100% { box-shadow: 0 0 0 0 rgb(63 127 94 / 0); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-gold-200 text-tea-950;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-tea-900/10 bg-white shadow-[0_1px_2px_rgb(10_31_23/0.04),0_8px_24px_-12px_rgb(10_31_23/0.12)];
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tea-500 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-tea-800 text-white hover:bg-tea-700 active:bg-tea-900;
+  }
+  .btn-gold {
+    @apply btn bg-gold-400 text-tea-950 hover:bg-gold-300;
+  }
+  .btn-ghost {
+    @apply btn border border-tea-900/15 bg-white text-tea-900 hover:bg-tea-50;
+  }
+  .input {
+    @apply w-full rounded-xl border border-tea-900/15 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-tea-900/35 transition outline-none focus:border-tea-500 focus:ring-4 focus:ring-tea-500/15;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold tracking-wide text-tea-900/70 uppercase;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.18em] text-gold-600 uppercase;
+  }
+}
+
+/* Subtle tea-garden contour pattern used on dark hero sections */
+.contours {
+  background-image:
+    radial-gradient(ellipse 80% 60% at 70% 0%, rgb(217 173 69 / 0.18), transparent 60%),
+    repeating-radial-gradient(circle at 15% 120%, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 28px);
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
 }
