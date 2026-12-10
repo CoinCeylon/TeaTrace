@@ -9,14 +9,14 @@ import { Timeline } from "@/components/Timeline";
 import { listActors, requireActor } from "@/lib/auth";
 import { canRecord, listEvents, scanStats, verifyBatch } from "@/lib/batches";
 import { explorerTokenUrl } from "@/lib/cardano";
-import { eventsForRole } from "@/lib/domain";
+import { EVENTS, eventsForRole, type EventType } from "@/lib/domain";
 import { fmtDate, fmtKg } from "@/lib/format";
 import { qrSvg, verifyUrl } from "@/lib/qr";
 import { EventForm } from "./EventForm";
 
 export const dynamic = "force-dynamic";
 
-type Props = { params: Promise<{ code: string }>; searchParams: Promise<{ created?: string }> };
+type Props = { params: Promise<{ code: string }>; searchParams: Promise<{ created?: string; recorded?: string; anchor?: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: (await params).code.toUpperCase() };
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BatchPage({ params, searchParams }: Props) {
   const actor = await requireActor();
   const { code } = await params;
-  const { created } = await searchParams;
+  const { created, recorded, anchor } = await searchParams;
   const v = await verifyBatch(code);
   if (!v) notFound();
   const { batch } = v;
@@ -51,6 +51,21 @@ export default async function BatchPage({ params, searchParams }: Props) {
         {created && (
           <div className="mb-6 flex items-center gap-3 rounded-2xl border border-tea-200 bg-tea-50 px-5 py-3 text-sm text-tea-800 animate-fade-up">
             <CircleCheck className="h-5 w-5" /> Batch registered. Its passport is {v.mode === "live" ? "being minted on Cardano" : "ready (demo mode)"}. Print the QR label below.
+          </div>
+        )}
+
+        {recorded && EVENTS[recorded as EventType] && (
+          <div
+            className={`mb-6 flex items-center gap-3 rounded-2xl border px-5 py-3 text-sm animate-fade-up ${
+              anchor === "failed" ? "border-orange-200 bg-orange-50 text-orange-800" : "border-tea-200 bg-tea-50 text-tea-800"
+            }`}
+          >
+            <CircleCheck className="h-5 w-5" /> {EVENTS[recorded as EventType].label} recorded.{" "}
+            {anchor === "failed"
+              ? "Saved, but Cardano anchoring failed. It will be retried from the dashboard."
+              : anchor === "simulated"
+                ? "Fingerprinted and linked to the previous step (demo mode)."
+                : "Fingerprint sent to Cardano. It confirms in about 20 seconds."}
           </div>
         )}
 

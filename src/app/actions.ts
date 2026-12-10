@@ -74,14 +74,8 @@ export async function addEventAction(_: FormState, form: FormData): Promise<Form
       occurredAt: occurredAt(form),
     });
     const batch = getBatch(batchId);
-    revalidatePath(`/batches/${batch?.code}`);
     revalidatePath("/dashboard");
-    return {
-      ok:
-        ev.anchor_status === "failed"
-          ? `${EVENTS[type].label} saved. Cardano anchoring failed and will be retried: ${ev.anchor_error}`
-          : `${EVENTS[type].label} recorded and ${ev.anchor_status === "simulated" ? "fingerprinted (demo mode)" : "sent to Cardano"}.`,
-    };
+    redirect(`/batches/${batch?.code}?recorded=${ev.type}&anchor=${ev.anchor_status}`);
   } catch (err) {
     if (err instanceof DomainError) return { error: err.message };
     throw err;
