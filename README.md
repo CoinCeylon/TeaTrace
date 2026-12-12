@@ -1,5 +1,7 @@
 # TeaTrace
 
+[![CI](https://github.com/CoinCeylon/TeaTrace/actions/workflows/ci.yml/badge.svg)](https://github.com/CoinCeylon/TeaTrace/actions/workflows/ci.yml)
+
 **Proof of origin for Ceylon tea and spices, anchored on Cardano.**
 
 TeaTrace gives every batch of tea or spice a tamper-proof digital passport, from the estate where it was plucked to the importer's warehouse abroad. Every business that touches the batch (grower, factory, lab, exporter, buyer) records its step. Each step is fingerprinted, chained to the step before it and written to the Cardano blockchain. A buyer or shopper scans the QR code on the pack and sees the full journey, checked live against the chain, with no app and no login.
@@ -85,6 +87,21 @@ In demo mode everything works the same, but fingerprints are only computed local
 
 The dashboard's Cardano card shows network, balance and UTxO count. Every step's proof links to `preprod.cardanoscan.io`, where the metadata tab shows the label `7474` payload.
 
+## Run with Docker
+
+```bash
+docker build -t teatrace .
+docker run -p 3000:3000 -v teatrace-data:/data -e SEED_DEMO=true -e SESSION_SECRET=change-me teatrace
+```
+
+The database lives in the `/data` volume. `SEED_DEMO=true` loads the demo supply chain the first time the database is empty.
+
+## Deploy
+
+TeaTrace deploys as a single Docker container with a persistent volume for SQLite. Ready-made configs are included for **Railway** (`railway.json`) and **Render** (`render.yaml`). Step-by-step instructions and every environment variable are in [docs/DEPLOY.md](docs/DEPLOY.md).
+
+GitHub Actions runs lint, typecheck, tests, a production build with a smoke test, and a Docker build on every push and pull request, and publishes the image to GitHub Container Registry from `main`.
+
 ## Demo accounts
 
 | Role | Email | Business |
@@ -157,7 +174,9 @@ src/
     auth.ts, db.ts, qr.ts     sessions, SQLite schema, QR generation
 scripts/                      seed, anchor, wallet tools, tamper demo
 tests/                        unit tests
-docs/                         architecture, demo script, pitch notes, roadmap
+docs/                         architecture, deploy guide, demo script, pitch notes, roadmap
+.github/workflows/            CI and Docker image publishing
+Dockerfile, railway.json, render.yaml   deployment
 ```
 
 ## Further reading
@@ -165,6 +184,7 @@ docs/                         architecture, demo script, pitch notes, roadmap
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) – data model, hash chain, on-chain format, trust score
 - [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) – 3-minute demo
 - [docs/PITCH.md](docs/PITCH.md) – users, who pays, pilot path (Viability & Adoption)
+- [docs/DEPLOY.md](docs/DEPLOY.md) – Docker, Railway, Render and the CI pipeline
 - [docs/ROADMAP.md](docs/ROADMAP.md) – what is left before 14 Dec and after
 
 ## License
