@@ -16,7 +16,7 @@ Vercel and other serverless hosts are not a good fit, because they have no persi
 | `BLOCKFROST_PROJECT_ID` | For live chain | `preprodAbC...` | Leave empty for demo mode. |
 | `ANCHOR_WALLET_MNEMONIC` | For live chain | 24 words | Testnet wallet only. Store it only as a secret in the host, never in git. |
 
-## Option A: Render free (no cost, no card)
+## Option A: Render free tier
 
 Render's free web services run Docker images, sleep after 15 minutes without traffic (about a minute to wake up) and have 750 free hours a month. They have **no persistent disk**, so data recorded during a session is lost when the service sleeps or redeploys, and the demo data is loaded again on wake-up.
 
