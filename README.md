@@ -98,7 +98,7 @@ The database lives in the `/data` volume. `SEED_DEMO=true` loads the demo supply
 
 ## Deploy
 
-TeaTrace deploys as a single Docker container with a persistent volume for SQLite. Ready-made configs are included for **Railway** (`railway.json`) and **Render** (`render.yaml`). Step-by-step instructions and every environment variable are in [docs/DEPLOY.md](docs/DEPLOY.md).
+TeaTrace deploys as a single Docker container with a persistent volume for SQLite. Ready-made configs are included for **Render's free tier** (`render.yaml`) and **Railway** (`railway.json`). Step-by-step instructions and every environment variable are in [docs/DEPLOY.md](docs/DEPLOY.md).
 
 GitHub Actions runs lint, typecheck, tests, a production build with a smoke test, and a Docker build on every push and pull request, and publishes the image to GitHub Container Registry from `main`.
 
