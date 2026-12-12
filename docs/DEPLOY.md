@@ -1,6 +1,6 @@
 # Deploying TeaTrace
 
-TeaTrace is one Docker container. The SQLite database lives in `/data`, so the host **must give the container a persistent volume** mounted at `/data`. Without it the database is wiped on every deploy.
+TeaTrace is one Docker container. The SQLite database lives in `/data`. With a persistent volume on `/data` data survives restarts. Without one (free hosts) the database starts fresh on every restart, and `SEED_DEMO` loads the demo supply chain again, which is fine for a demo.
 
 Vercel and other serverless hosts are not a good fit, because they have no persistent disk for SQLite.
 
@@ -11,12 +11,33 @@ Vercel and other serverless hosts are not a good fit, because they have no persi
 | `SESSION_SECRET` | Yes | 64 random characters | Signs login cookies. Generate with `openssl rand -hex 32`. |
 | `APP_URL` | Recommended | `https://teatrace.up.railway.app` | Public URL written into QR codes and NFT metadata. Detected automatically on Railway and Render if empty. |
 | `TEATRACE_DB` | Set in image | `/data/teatrace.db` | Database path. Keep it under the mounted volume. |
-| `SEED_DEMO` | Optional | `true` | Loads the demo supply chain on first start, only when the database is empty. |
+| `SEED_DEMO` | Optional | `true` or `simulated` | Loads the demo supply chain when the database is empty. `simulated` loads it without sending Cardano transactions (use on hosts without a persistent disk, so restarts don't spend test ADA). |
 | `CARDANO_NETWORK` | Optional | `preprod` | `preprod` (default) or `preview`. |
 | `BLOCKFROST_PROJECT_ID` | For live chain | `preprodAbC...` | Leave empty for demo mode. |
 | `ANCHOR_WALLET_MNEMONIC` | For live chain | 24 words | Testnet wallet only. Store it only as a secret in the host, never in git. |
 
-## Option A: Railway (easiest)
+## Option A: Render free (no cost, no card)
+
+Render's free web services run Docker images, sleep after 15 minutes without traffic (about a minute to wake up) and have 750 free hours a month. They have **no persistent disk**, so data recorded during a session is lost when the service sleeps or redeploys, and the demo data is loaded again on wake-up.
+
+1. Push the code to GitHub.
+2. On https://render.com sign in with GitHub, then **New → Blueprint →** pick the repo. Render reads `render.yaml` (free plan, `SEED_DEMO=simulated`, generated `SESSION_SECRET`).
+3. When asked for `BLOCKFROST_PROJECT_ID` and `ANCHOR_WALLET_MNEMONIC`, leave them empty for demo mode, or fill them in for live Cardano.
+4. Wait for the deploy, then open `https://<name>.onrender.com/api/health`.
+5. Before a demo or judging, open the site once a minute or two early so it is awake.
+
+`APP_URL` is detected from Render automatically, so QR codes point at the right domain.
+
+To keep data permanently, change `plan: free` to `plan: starter` in `render.yaml` and add a disk:
+
+```yaml
+    disk:
+      name: teatrace-data
+      mountPath: /data
+      sizeGB: 1
+```
+
+## Option B: Railway (paid after the trial)
 
 1. Push the code to GitHub.
 2. On https://railway.com: **New Project → Deploy from GitHub repo →** pick the repo. Railway finds `railway.json` and builds the `Dockerfile`.
@@ -26,13 +47,6 @@ Vercel and other serverless hosts are not a good fit, because they have no persi
 6. Redeploy. Check `https://<your-domain>/api/health`. It should show `"ok":true` and the Cardano mode.
 
 Every push to `main` redeploys automatically.
-
-## Option B: Render
-
-1. Push the code to GitHub.
-2. On https://render.com: **New → Blueprint →** pick the repo. Render reads `render.yaml`: a Docker web service with a 1 GB disk on `/data`, a generated `SESSION_SECRET` and `SEED_DEMO=true`.
-3. Fill in `BLOCKFROST_PROJECT_ID` and `ANCHOR_WALLET_MNEMONIC` when asked (or leave them empty for demo mode).
-4. Persistent disks need a paid instance type (the blueprint uses `starter`).
 
 ## Option C: Any server with Docker
 
