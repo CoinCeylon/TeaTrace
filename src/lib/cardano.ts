@@ -64,6 +64,21 @@ declare global {
   var __teatraceWallet: Promise<WalletCtx> | undefined;
   var __teatraceSpent: Map<string, number> | undefined;
   var __teatraceQueue: Promise<unknown> | undefined;
+  var __teatraceSimulateWrites: boolean | undefined;
+}
+
+/**
+ * Temporarily fingerprint without sending transactions, even when Cardano is configured.
+ * Used to load demo data on hosts that wipe their disk on restart, so every restart
+ * does not spend test ADA. Those steps can still be anchored later from the dashboard.
+ */
+export async function withSimulatedWrites<T>(job: () => Promise<T>): Promise<T> {
+  globalThis.__teatraceSimulateWrites = true;
+  try {
+    return await job();
+  } finally {
+    globalThis.__teatraceSimulateWrites = false;
+  }
 }
 
 async function walletCtx(): Promise<WalletCtx> {
@@ -160,7 +175,7 @@ export function buildAnchorMetadata(p: AnchorPayload) {
 /** Anchor one event (and optionally mint the batch passport NFT) in a single transaction. */
 export async function anchorOnChain(payload: AnchorPayload, mint?: MintPayload): Promise<AnchorResult> {
   const cfg = chainConfig();
-  if (cfg.mode !== "live") {
+  if (cfg.mode !== "live" || globalThis.__teatraceSimulateWrites) {
     return { mode: "simulated", txHash: sha256Hex(`simulated:${payload.hash}`) };
   }
 
