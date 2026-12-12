@@ -88,12 +88,14 @@ export function listBatches(opts: { holderId?: string; involvedId?: string; limi
     where.push("(b.current_holder_id = ? OR EXISTS (SELECT 1 FROM events e2 WHERE e2.batch_id = b.id AND (e2.actor_id = ? OR e2.to_actor_id = ?)))");
     args.push(opts.involvedId, opts.involvedId, opts.involvedId);
   }
+  // In live mode, steps recorded earlier in demo mode also still need anchoring.
+  const unanchored = chainConfig().mode === "live" ? "('pending','failed','simulated')" : "('pending','failed')";
   const sql = `
     SELECT b.*, a.org AS holder_org, a.role AS holder_role,
       (SELECT COUNT(*) FROM events e WHERE e.batch_id = b.id) AS event_count,
       (SELECT type FROM events e WHERE e.batch_id = b.id ORDER BY seq DESC LIMIT 1) AS last_event_type,
       (SELECT occurred_at FROM events e WHERE e.batch_id = b.id ORDER BY seq DESC LIMIT 1) AS last_event_at,
-      (SELECT COUNT(*) FROM events e WHERE e.batch_id = b.id AND e.anchor_status IN ('pending','failed')) AS unanchored
+      (SELECT COUNT(*) FROM events e WHERE e.batch_id = b.id AND e.anchor_status IN ${unanchored}) AS unanchored
     FROM batches b JOIN actors a ON a.id = b.current_holder_id
     ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
     ORDER BY b.created_at DESC
