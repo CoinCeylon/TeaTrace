@@ -9,7 +9,7 @@
 - [ ] Test QR scanning from a phone on the same Wi-Fi (`APP_URL=http://<LAN-IP>:3000`).
 - [ ] Record the 2 to 4 minute demo video (see `docs/DEMO_SCRIPT.md`) and link it in the README.
 - [ ] Add team member names to the README.
-- [ ] Optional: deploy (e.g. a small VPS or Railway/Render with a persistent disk for `data/`) so judges can scan the QR themselves.
+- [ ] Deploy (Railway is easiest, see `docs/DEPLOY.md`) so judges can scan the QR codes themselves, and check that the CI run on GitHub is green.
 
 ## Nice to have for the finale (17 Dec)
 
