@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Self-contained server bundle for the Docker image.
   output: "standalone",
+  // Never ship a local database inside the build.
+  outputFileTracingExcludes: { "*": ["data/teatrace.db*"] },
 };
 
 export default nextConfig;
