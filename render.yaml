@@ -1,20 +1,21 @@
 # Render Blueprint: New > Blueprint > pick this repo.
-# A persistent disk keeps the SQLite database between deploys (needs a paid instance type).
+#
+# Uses Render's FREE instance type. Free services have no persistent disk and
+# sleep after 15 minutes without traffic, so the SQLite database starts fresh on
+# every wake-up and the demo supply chain is loaded again (SEED_DEMO=simulated).
+# Good for a hackathon demo. For data that must survive, switch `plan` to
+# `starter` and add a disk mounted on /data (see docs/DEPLOY.md).
 services:
   - type: web
     name: teatrace
     runtime: docker
-    plan: starter
+    plan: free
     healthCheckPath: /api/health
-    disk:
-      name: teatrace-data
-      mountPath: /data
-      sizeGB: 1
     envVars:
       - key: TEATRACE_DB
         value: /data/teatrace.db
       - key: SEED_DEMO
-        value: "true"
+        value: simulated
       - key: CARDANO_NETWORK
         value: preprod
       - key: SESSION_SECRET
