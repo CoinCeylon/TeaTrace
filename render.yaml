@@ -1,0 +1,27 @@
+# Render Blueprint: New > Blueprint > pick this repo.
+# A persistent disk keeps the SQLite database between deploys (needs a paid instance type).
+services:
+  - type: web
+    name: teatrace
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: teatrace-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: TEATRACE_DB
+        value: /data/teatrace.db
+      - key: SEED_DEMO
+        value: "true"
+      - key: CARDANO_NETWORK
+        value: preprod
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: NEXT_PUBLIC_APP_URL
+        sync: false
+      - key: BLOCKFROST_PROJECT_ID
+        sync: false
+      - key: ANCHOR_WALLET_MNEMONIC
+        sync: false
