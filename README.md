@@ -64,7 +64,7 @@ In demo mode everything works the same, but fingerprints are only computed local
    This prints a 24-word mnemonic, the wallet address and the TeaTrace policy id.
 3. **Configure.** Copy `.env.example` to `.env.local` and fill in:
    ```env
-   NEXT_PUBLIC_APP_URL=http://<your-LAN-IP>:3000   # so phones can open QR links
+   APP_URL=http://<your-LAN-IP>:3000              # so phones can open QR links
    SESSION_SECRET=<any long random string>
    CARDANO_NETWORK=preprod
    BLOCKFROST_PROJECT_ID=preprodXXXXXXXX

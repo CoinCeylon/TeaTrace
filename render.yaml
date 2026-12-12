@@ -19,8 +19,6 @@ services:
         value: preprod
       - key: SESSION_SECRET
         generateValue: true
-      - key: NEXT_PUBLIC_APP_URL
-        sync: false
       - key: BLOCKFROST_PROJECT_ID
         sync: false
       - key: ANCHOR_WALLET_MNEMONIC

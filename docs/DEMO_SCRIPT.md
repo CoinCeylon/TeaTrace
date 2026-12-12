@@ -1,6 +1,6 @@
 # Demo script (about 3 minutes)
 
-Before recording: `npm run seed` (or `seed:demo`), `npm run dev`, set `NEXT_PUBLIC_APP_URL` to your laptop's LAN IP so a phone can scan the QR. Have a phone and two browser windows ready (one logged in, one private window for the public page).
+Before recording: `npm run seed` (or `seed:demo`), `npm run dev`, set `APP_URL` to your laptop's LAN IP so a phone can scan the QR. Have a phone and two browser windows ready (one logged in, one private window for the public page).
 
 ## 0:00 – The hook (20 s)
 

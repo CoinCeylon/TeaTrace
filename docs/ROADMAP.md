@@ -6,7 +6,7 @@
 - [ ] Create a Blockfrost Preprod project and an anchoring wallet (`npm run wallet:new`), fund it from the faucet, `npm run wallet:split`.
 - [ ] Run `npm run seed` in live mode and check every step shows **On Cardano** on `/verify/TT-2026-0001`.
 - [ ] Check one transaction and the batch NFT on preprod.cardanoscan.io (metadata label 7474).
-- [ ] Test QR scanning from a phone on the same Wi-Fi (`NEXT_PUBLIC_APP_URL=http://<LAN-IP>:3000`).
+- [ ] Test QR scanning from a phone on the same Wi-Fi (`APP_URL=http://<LAN-IP>:3000`).
 - [ ] Record the 2 to 4 minute demo video (see `docs/DEMO_SCRIPT.md`) and link it in the README.
 - [ ] Add team member names to the README.
 - [ ] Optional: deploy (e.g. a small VPS or Railway/Render with a persistent disk for `data/`) so judges can scan the QR themselves.
