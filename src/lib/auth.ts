@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { db } from "./db";
 import type { Role } from "./domain";
+import { baseUrl } from "./url";
 
 const COOKIE = "tt_session";
 const MAX_AGE_S = 60 * 60 * 24 * 7;
@@ -61,7 +62,7 @@ export async function setSession(actorId: string) {
   (await cookies()).set(COOKIE, createSessionToken(actorId), {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production" && (process.env.NEXT_PUBLIC_APP_URL ?? "").startsWith("https"),
+    secure: process.env.NODE_ENV === "production" && baseUrl().startsWith("https"),
     maxAge: MAX_AGE_S,
     path: "/",
   });
