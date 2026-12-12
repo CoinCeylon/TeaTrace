@@ -3,9 +3,10 @@
 # ---------- 1. Install dependencies ----------
 FROM node:22-bookworm-slim AS deps
 WORKDIR /app
-# better-sqlite3 ships prebuilt binaries for linux x64/arm64 (glibc), so no compiler is needed.
+# better-sqlite3 loads the prebuilt binary it ships in prebuilds/ for linux x64/arm64,
+# so install scripts (which would try to compile it with node-gyp) are skipped.
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --ignore-scripts
 
 # ---------- 2. Build ----------
 FROM node:22-bookworm-slim AS builder
