@@ -3,9 +3,7 @@
 # ---------- 1. Install dependencies ----------
 FROM node:22-bookworm-slim AS deps
 WORKDIR /app
-# Build tools in case better-sqlite3 has no prebuilt binary for the platform
-RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ \
-  && rm -rf /var/lib/apt/lists/*
+# better-sqlite3 ships prebuilt binaries for linux x64/arm64 (glibc), so no compiler is needed.
 COPY package.json package-lock.json ./
 RUN npm ci
 
