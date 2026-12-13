@@ -2,14 +2,15 @@
 
 ## Must do before 14 Dec, 12:00 noon
 
-- [ ] Push this code to the official repo `CoinCeylon/TeaTrace` (Apache 2.0 license is already included).
+- [x] Push this code to the official repo `CoinCeylon/TeaTrace` (Apache 2.0 license is already included).
 - [ ] Create a Blockfrost Preprod project and an anchoring wallet (`npm run wallet:new`), fund it from the faucet, `npm run wallet:split`.
 - [ ] Run `npm run seed` in live mode and check every step shows **On Cardano** on `/verify/TT-2026-0001`.
 - [ ] Check one transaction and the batch NFT on preprod.cardanoscan.io (metadata label 7474).
 - [ ] Test QR scanning from a phone on the same Wi-Fi (`APP_URL=http://<LAN-IP>:3000`).
 - [ ] Record the 2 to 4 minute demo video (see `docs/DEMO_SCRIPT.md`) and link it in the README.
-- [ ] Add team member names to the README.
-- [ ] Deploy (Railway is easiest, see `docs/DEPLOY.md`) so judges can scan the QR codes themselves, and check that the CI run on GitHub is green.
+- [ ] Fill in the TODO rows at the top of the README (live demo URL, video link, team).
+- [x] CI pipeline green on GitHub.
+- [ ] Deploy on Render free (see `docs/DEPLOY.md`) and put the URL in the README.
 
 ## Nice to have for the finale (17 Dec)
 
