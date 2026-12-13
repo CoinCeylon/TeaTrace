@@ -8,6 +8,13 @@ TeaTrace gives every batch of tea or spice a tamper-proof digital passport, from
 
 > UniHack 2026 · Theme: Blockchain for Real-World Adoption · Built on Cardano (Preprod testnet)
 
+| | |
+| --- | --- |
+| **Live demo** | _TODO: add the Render URL_ |
+| **Demo video** | _TODO: add the 2–4 minute video link_ |
+| **Team** | _TODO: add team name and members_ |
+| **Try it fast** | Open the live demo → **Try the live demo** → pick any account (password `demo1234`), or open `/verify/TT-2026-0001` |
+
 | Public verify page (mobile) | Flagged batch | Exporter dashboard |
 | --- | --- | --- |
 | ![Verify](docs/screenshots/verify-mobile.png) | ![Flagged](docs/screenshots/verify-flagged.png) | ![Dashboard](docs/screenshots/dashboard.png) |
@@ -26,6 +33,15 @@ TeaTrace gives every batch of tea or spice a tamper-proof digital passport, from
 - **Automatic fraud checks.** A *mass-balance* check flags a batch whose weight goes up between stages (a classic sign of blending). Lab results, certificates and flags raised by any party feed a **trust score**.
 - **Sealed commercial data.** Prices and bills of lading are never public. Only a salted commitment goes on-chain, so a party can later prove the value to a bank or customs officer without publishing it. (This is the part designed to move to **Midnight**, see the roadmap.)
 - **Public verification.** The QR code opens `/verify/<code>`: verdict, trust score, journey map, every step with its proof and a link to the Cardano explorer. There is also a public JSON API at `/api/verify/<code>` for importers' systems.
+
+## How TeaTrace meets the judging criteria
+
+| Criterion | Where to look |
+| --- | --- |
+| **Viability & Adoption** | Real users (growers, factories, exporters, labs, overseas buyers), a clear payer (exporters per batch, importers via API), free and wallet-free for smallholders, and a one-shipment pilot path. See [docs/PITCH.md](docs/PITCH.md). |
+| **Technical Execution** | Hash-chained events anchored as Cardano metadata (label `7474`), CIP-25 batch passport NFTs minted with Mesh, live verification against Blockfrost, sealed price commitments, custody rules, unit tests, CI and Docker. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). |
+| **Innovation** | Mass-balance fraud detection, tamper detection a buyer can see, and private commercial data that can be proven later without being published (Midnight-ready). |
+| **Pitch & Demo** | Mobile verify page, one-click demo accounts, a fraud batch and a live tamper demo. See [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). |
 
 ## Tech stack
 
