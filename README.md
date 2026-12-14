@@ -10,10 +10,10 @@ TeaTrace gives every batch of tea or spice a tamper-proof digital passport, from
 
 | | |
 | --- | --- |
-| **Live demo** | _TODO: add the Render URL_ |
+| **Run the demo** | 2 minutes on any laptop: `npm install && npm run seed:demo && npm run dev`, then open http://localhost:3000 (or use [Docker](#run-with-docker)) |
 | **Demo video** | [Watch the 2-minute demo (Google Drive)](https://drive.google.com/drive/folders/1SstG1bAL4OoELuPKINFhFGzsg139kERb?usp=sharing) |
-| **Team** | _TODO: add team name and members_ |
-| **Try it fast** | Open the live demo → **Try the live demo** → pick any account (password `demo1234`), or open `/verify/TT-2026-0001` |
+| **Team** | Kamith Samaraweera, Dulsara Nimhan, Dileepa Nayanajith, Esandu Liyanarachchi |
+| **Try it fast** | Open the app → **Try the live demo** → pick any account (password `demo1234`), or open `/verify/TT-2026-0001` |
 
 | Public verify page (mobile) | Flagged batch | Exporter dashboard |
 | --- | --- | --- |
