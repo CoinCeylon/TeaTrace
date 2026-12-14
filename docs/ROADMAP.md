@@ -7,7 +7,7 @@
 - [ ] Run `npm run seed` in live mode and check every step shows **On Cardano** on `/verify/TT-2026-0001`.
 - [ ] Check one transaction and the batch NFT on preprod.cardanoscan.io (metadata label 7474).
 - [ ] Test QR scanning from a phone on the same Wi-Fi (`APP_URL=http://<LAN-IP>:3000`).
-- [ ] Record the 2 to 4 minute demo video (see `docs/DEMO_SCRIPT.md`) and link it in the README.
+- [x] Record the 2 to 4 minute demo video and link it in the README.
 - [ ] Fill in the TODO rows at the top of the README (live demo URL, video link, team).
 - [x] CI pipeline green on GitHub.
 - [ ] Deploy on Render free (see `docs/DEPLOY.md`) and put the URL in the README.
