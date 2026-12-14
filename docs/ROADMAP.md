@@ -8,7 +8,7 @@
 - [ ] Check one transaction and the batch NFT on preprod.cardanoscan.io (metadata label 7474).
 - [ ] Test QR scanning from a phone on the same Wi-Fi (`APP_URL=http://<LAN-IP>:3000`).
 - [x] Record the 2 to 4 minute demo video and link it in the README.
-- [ ] Fill in the TODO rows at the top of the README (live demo URL, video link, team).
+- [x] Fill in the rows at the top of the README (how to run, video link, team).
 - [x] CI pipeline green on GitHub.
 - [ ] Deploy on Render free (see `docs/DEPLOY.md`) and put the URL in the README.
 
